@@ -97,6 +97,22 @@ const ManualCreateView = () => {
   const { push } = useHistory()
   const isLoggedIn = useIsLoggedIn()
 
+  if (!isLoggedIn) {
+    return <NoPermissionMessage />
+  }
+
+  if (isCreating) {
+    return <LoadingIndicator message="Creating draft..." />
+  }
+
+  if (lastErrorCode !== null) {
+    return (
+      <ErrorMessage errorCode={lastErrorCode}>
+        Failed to create draft
+      </ErrorMessage>
+    )
+  }
+
   const createDraft = async () => {
     const newDraftRecord = await create({
       title: 'My draft asset',
@@ -154,22 +170,6 @@ const ManualCreateView = () => {
           </Button>
         </FormControls>
       </>
-    )
-  }
-
-  if (!isLoggedIn) {
-    return <NoPermissionMessage />
-  }
-
-  if (isCreating) {
-    return <LoadingIndicator message="Creating draft..." />
-  }
-
-  if (lastErrorCode !== null) {
-    return (
-      <ErrorMessage errorCode={lastErrorCode}>
-        Failed to create draft
-      </ErrorMessage>
     )
   }
 

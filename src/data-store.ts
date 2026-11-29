@@ -276,7 +276,8 @@ export type DataStoreErrorCode = string
 export const PostgresErrorCode = {
   UniqueViolation: '23505',
   ColumnDoesntExist: '42703',
-  // add more as needed
+  // custom:
+  MfaRequired: 'MFA01',
 } as const
 export type PostgresErrorCode =
   (typeof PostgresErrorCode)[keyof typeof PostgresErrorCode]
@@ -334,6 +335,8 @@ export const getUserFriendlyMessageFromCode = (
       return 'the database is missing a column (this should never happen)'
     case PostgRESTErrorCode.FunctionNotFound:
       return 'the database is missing a function (this should never happen)'
+    case PostgresErrorCode.MfaRequired:
+      return 'you have MFA enabled but did not authenticate'
   }
 
   return null
