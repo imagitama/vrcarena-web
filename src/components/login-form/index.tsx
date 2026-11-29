@@ -246,14 +246,12 @@ const LoginWithEmailForm = ({ onSuccess }: { onSuccess: () => void }) => {
 
       setIsWorking(false)
 
-      // if (aal?.nextLevel === 'aal2' && aal.currentLevel === 'aal1') {
-      //   console.debug(`user has MFA enabled, asking them for their code...`)
-      //   setStep(LoginStep.Totp)
-      // } else {
-      //   onSuccess()
-      // }
-
-      onSuccess()
+      if (aal?.nextLevel === 'aal2' && aal.currentLevel === 'aal1') {
+        console.debug(`user has MFA enabled, asking them for their code...`)
+        setStep(LoginStep.Totp)
+      } else {
+        onSuccess()
+      }
     } catch (err) {
       console.error(err)
       handleError(err)
