@@ -83,6 +83,10 @@ client.auth.onAuthStateChange(async (event, session) => {
         if (session?.user) {
           console.debug(`user found in the session, loading...`)
 
+          const { data } =
+            await client.auth.mfa.getAuthenticatorAssuranceLevel()
+          console.debug('MFA status:', data)
+
           loggedInUser = session.user
 
           await loadUserIntoStore(loggedInUser.id)
@@ -100,6 +104,9 @@ client.auth.onAuthStateChange(async (event, session) => {
           console.debug(`sign in was started from an email verification link`)
           store.dispatch(accountVerifySuccess())
         }
+
+        const { data } = await client.auth.mfa.getAuthenticatorAssuranceLevel()
+        console.debug('MFA status:', data)
 
         loggedInUser = session!.user!
 
@@ -130,6 +137,9 @@ client.auth.onAuthStateChange(async (event, session) => {
         store.dispatch({
           type: PASSWORD_NEEDS_CHANGING,
         })
+        break
+      case 'MFA_CHALLENGE_VERIFIED':
+        console.debug(`auth.MFA_CHALLENGE_VERIFIED`)
         break
       default:
         console.debug(`unknown auth event: ${event}`)

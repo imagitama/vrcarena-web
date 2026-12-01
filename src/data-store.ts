@@ -278,6 +278,7 @@ export const PostgresErrorCode = {
   ColumnDoesntExist: '42703',
   // custom:
   MfaRequired: 'MFA01',
+  UserBanned: 'BAN01',
 } as const
 export type PostgresErrorCode =
   (typeof PostgresErrorCode)[keyof typeof PostgresErrorCode]
@@ -337,6 +338,8 @@ export const getUserFriendlyMessageFromCode = (
       return 'the database is missing a function (this should never happen)'
     case PostgresErrorCode.MfaRequired:
       return 'you have MFA enabled but did not authenticate'
+    case PostgresErrorCode.UserBanned:
+      return 'your account is banned'
   }
 
   return null
