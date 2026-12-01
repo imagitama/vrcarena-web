@@ -572,10 +572,6 @@ export default () => {
       <main className="main">
         <div className={classes.mainContainer}>
           <ErrorBoundary>
-            <Message title="Maintenace">
-              The website may be unresponsive for 30 mins as we improve security
-              (2:20am Dec 1 UTC). -PeanutBuddha
-            </Message>
             <SurveyMessage />
             <BannedNotice />
             <Notices />
