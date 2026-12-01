@@ -196,7 +196,6 @@ const AdminAssetSyncQueue = () => {
       <PaginatedView<TranslateQueuedItem>
         name="admin-translate-queue"
         viewName={TranslateQueueCollectionNames.TranslateQueue}
-        // getQuery={getQuery}
         sortOptions={[
           {
             label: 'Queued at',

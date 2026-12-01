@@ -7,7 +7,6 @@ import {
   DataStoreOptions,
   GetQuery,
   PostgRESTErrorCode,
-  PostgresErrorCode,
   getDataStoreErrorCodeFromError,
 } from '@/data-store'
 import useSupabaseClient from './useSupabaseClient'

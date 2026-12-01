@@ -345,7 +345,7 @@ const Menu = () => {
 const View = () => {
   const [isLoading, lastErrorCode, user] = useUserRecord()
 
-  if (isLoading) {
+  if (isLoading && !user) {
     return <LoadingIndicator message="Loading your user account..." />
   }
 
