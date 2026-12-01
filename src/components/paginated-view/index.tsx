@@ -451,7 +451,7 @@ const PaginatedView = <TRecord extends Record<string, any>>({
 
   useScrollMemory(isLoading ? false : `p${currentPageNumber}`)
 
-  const Page = () => {
+  const renderPage = () => {
     if (lastErrorCode !== null) {
       if (lastErrorCode === PostgRESTErrorCode.RangeNotSatisfiable) {
         return (
@@ -679,7 +679,7 @@ const PaginatedView = <TRecord extends Record<string, any>>({
             </Suspense>
           </div>
           {form && form({ items, hydrate })}
-          <Page />
+          {renderPage()}
         </div>
       </PaginatedViewContext.Provider>
     </ErrorBoundary>
