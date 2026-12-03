@@ -76,7 +76,11 @@ const AmendmentResultsItem = ({
       <TableRow title={amendmentId}>
         {showParentDetails && (
           <TableCell label="Parent" className={classes.mainCell}>
-            <ParentRenderer table={parentTable} data={parentData} />
+            {parentData ? (
+              <ParentRenderer table={parentTable} data={parentData} />
+            ) : (
+              '(no parent data in the query)'
+            )}
           </TableCell>
         )}
         <TableCell label="Fields" className={classes.mainCell}>
