@@ -23,6 +23,7 @@ import NoResultsMessage from '@/components/no-results-message'
 import SuccessMessage from '@/components/success-message'
 import useUserPreferences from '@/hooks/useUserPreferences'
 import UserPreferenceEditor from '../user-preference-editor'
+import FeatureUnavailableMessage from '../feature-unavailable-message'
 
 const patreonOAuthUrl = `https://www.patreon.com/oauth2/authorize?response_type=code&client_id=${process.env.REACT_APP_PATREON_CLIENT_ID}&redirect_uri=${process.env.REACT_APP_PATREON_REDIRECT_URI}&scope=identity%20campaigns.members`
 let oauthCode
@@ -171,6 +172,8 @@ const PatreonConnectForm = () => {
 
     main()
   }, [])
+
+  return <FeatureUnavailableMessage />
 
   const TryAgainButton = () => <Button onClick={clear}>Start Again</Button>
 
