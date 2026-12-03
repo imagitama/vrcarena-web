@@ -29,6 +29,7 @@ const useStyles = makeStyles({
 })
 
 const ParentRenderer = ({ table, data }: { table: string; data: any }) => {
+  if (!data) return <>No parent data!</>
   switch (table) {
     case AssetsCollectionNames.Assets:
       return <AssetResultsItem asset={data} />
