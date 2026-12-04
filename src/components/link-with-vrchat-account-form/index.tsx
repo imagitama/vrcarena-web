@@ -168,6 +168,8 @@ const LinkAccountWithVrchatForm = () => {
     )
   }
 
+  return <FeatureUnavailableMessage />
+
   return (
     <Paper>
       <div>
