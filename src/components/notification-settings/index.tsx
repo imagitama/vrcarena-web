@@ -41,6 +41,14 @@ const useStyles = makeStyles({
 
 const getLabelForEventName = (eventName: NotificationEvent): string => {
   switch (eventName) {
+    // general
+    case NotificationEvent.IMPORTANT:
+      return 'Important things like incidents, breaking changes, etc.'
+    case NotificationEvent.UPDATES:
+      return 'Updates to the website like new features or improvements'
+    case NotificationEvent.DIGEST:
+      return 'Get the weekly digest! (email only)'
+    // specific to me
     case NotificationEvent.ASSET_AMENDED:
       return 'My assets are amended by someone'
     case NotificationEvent.ASSET_APPROVED:
@@ -73,8 +81,6 @@ const getLabelForEventName = (eventName: NotificationEvent): string => {
       return 'Your amendment is rejected'
     case NotificationEvent.PRIVATE_MESSAGE_RECEIVED:
       return 'Someone sent you a private message'
-    case NotificationEvent.DIGEST:
-      return 'Get the weekly digest! (email only)'
     case NotificationEvent.SUBSCRIPTION_ALERT:
       return 'Subscription alerts'
     case NotificationEvent.REPORT_RESOLUTION_CHANGED:

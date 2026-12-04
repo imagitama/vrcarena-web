@@ -15,6 +15,11 @@ import { CollectionNames as CommentsCollectionNames } from './modules/comments'
 import { FullNotification } from './modules/notifications'
 
 export enum NotificationEvent {
+  // general stuff
+  IMPORTANT = 'IMPORTANT',
+  UPDATES = 'UPDATES',
+  DIGEST = 'DIGEST',
+  // specific to me
   ASSET_APPROVED = 'ASSET_APPROVED',
   ASSET_UNAPPROVED = 'ASSET_UNAPPROVED',
   ASSET_DELETED = 'ASSET_DELETED',
@@ -24,20 +29,20 @@ export enum NotificationEvent {
   COMMENT_ON_ASSET_AMENDMENT = 'COMMENT_ON_ASSET_AMENDMENT',
   COMMENT_ON_REPORT = 'COMMENT_ON_REPORT',
   TAGGED_IN_COMMENT = 'TAGGED_IN_COMMENT',
-  ASSET_NEEDS_APPROVAL = 'ASSET_NEEDS_APPROVAL',
-  REPORT_CREATED = 'REPORT_CREATED',
   AWARD_GIVEN = 'AWARD_GIVEN',
   PRIVATE_MESSAGE_RECEIVED = 'PRIVATE_MESSAGE_RECEIVED',
   ASSET_OWNERSHIP_CHANGED = 'ASSET_OWNERSHIP_CHANGED',
   ASSET_AMENDMENT_APPROVED = 'ASSET_AMENDMENT_APPROVED', // TODO: remove prefix
   ASSET_AMENDMENT_REJECTED = 'ASSET_AMENDMENT_REJECTED', // TODO: remove prefix
-  DIGEST = 'DIGEST',
   SUBSCRIPTION_ALERT = 'SUBSCRIPTION_ALERT',
   REPORT_RESOLUTION_CHANGED = 'REPORT_RESOLUTION_CHANGED',
   REP_AWARDED = 'REP_AWARDED', // only if repreason.shouldnotify=true (sent by SQL trigger)
   USER_CHANGED = 'USER_CHANGED', // banned, role change, etc.
   EVENT_APPROVED = 'EVENT_APPROVED',
   EVENT_FEATURED = 'EVENT_FEATURED',
+  // editors only
+  ASSET_NEEDS_APPROVAL = 'ASSET_NEEDS_APPROVAL',
+  REPORT_CREATED = 'REPORT_CREATED',
 }
 
 // values are all-caps from legacy code
@@ -49,6 +54,11 @@ export enum NotificationMethod {
 
 export const defaultNotificationPrefs = {
   events: {
+    // general stuff
+    [NotificationEvent.IMPORTANT]: true,
+    [NotificationEvent.UPDATES]: true,
+    [NotificationEvent.DIGEST]: false,
+    // specific to me
     [NotificationEvent.ASSET_APPROVED]: true,
     [NotificationEvent.ASSET_UNAPPROVED]: true,
     [NotificationEvent.ASSET_DELETED]: true,
@@ -63,15 +73,12 @@ export const defaultNotificationPrefs = {
     [NotificationEvent.ASSET_OWNERSHIP_CHANGED]: true,
     [NotificationEvent.ASSET_AMENDMENT_APPROVED]: true,
     [NotificationEvent.ASSET_AMENDMENT_REJECTED]: true,
-    [NotificationEvent.DIGEST]: false,
     [NotificationEvent.SUBSCRIPTION_ALERT]: true,
     [NotificationEvent.REPORT_RESOLUTION_CHANGED]: true, // shared with support tickets
     [NotificationEvent.REP_AWARDED]: true, // only if repreason.shouldnotify=true (sent by SQL trigger)
-
     [NotificationEvent.USER_CHANGED]: true,
     [NotificationEvent.EVENT_APPROVED]: true,
     [NotificationEvent.EVENT_FEATURED]: true,
-
     // editors only
     [NotificationEvent.ASSET_NEEDS_APPROVAL]: true,
     [NotificationEvent.REPORT_CREATED]: true,
@@ -98,6 +105,14 @@ export const getLabelForNotification = ({
   }
 
   switch (event) {
+    // general stuff
+    case NotificationEvent.IMPORTANT:
+      // TODO: finish
+      return 'Important message'
+    case NotificationEvent.UPDATES:
+      // TODO: finish
+      return 'The website has been updated'
+    // specific to me
     case NotificationEvent.ASSET_APPROVED:
     case 'Approved asset':
       return `Your asset "${
@@ -162,14 +177,10 @@ export const getLabelForNotification = ({
       return `Your amendment has been approved`
     case NotificationEvent.ASSET_AMENDMENT_REJECTED:
       return `Your amendment has been rejected`
-    case NotificationEvent.ASSET_NEEDS_APPROVAL:
-      return `Asset needs approval`
     case NotificationEvent.ASSET_UNAPPROVED:
       return `Asset has not been approved (and is marked as unpublished) and it may require your input`
     case NotificationEvent.ASSET_DELETED:
       return `Your asset has been deleted`
-    case NotificationEvent.REPORT_CREATED:
-      return 'Report created'
     case NotificationEvent.AWARD_GIVEN:
       return `You have been given the award "${getNameForAwardId(
         data.awardId
@@ -193,6 +204,11 @@ export const getLabelForNotification = ({
       return 'Your event has been approved'
     case NotificationEvent.EVENT_FEATURED:
       return 'Your event has been featured'
+    // editors only
+    case NotificationEvent.ASSET_NEEDS_APPROVAL:
+      return `Asset needs approval`
+    case NotificationEvent.REPORT_CREATED:
+      return 'Report created'
     default:
       console.log(`Unknown event for notification: ` + event)
       return `Event: ${event}`
