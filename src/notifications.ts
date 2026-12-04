@@ -52,6 +52,7 @@ export enum NotificationMethod {
   Discord = 'DISCORD', // not used
 }
 
+// copied with cloud funcs
 export const defaultNotificationPrefs = {
   events: {
     // general stuff
