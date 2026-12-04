@@ -64,7 +64,10 @@ const PatreonStatus = () => {
 
 const Incident = () => (
   <Markdown
-    source={`# 18 Nov 2026 Attack
+    source={`
+**Published 21 Nov 2026 by PeanutBuddha. Last updated 4 Dec 2026 by PeanutBuddha.**      
+      
+# 18 Nov 2026 Attack
   
 On the 18th of November 2026, an attacker used a basic vulnerability in our database to gain admin-level access to the database and storage.
 They replaced all text and images with a "you have been hacked" message also mentioning some other VR marketplace websites. It is not clear why we were targeted and it seems like a random attack.
