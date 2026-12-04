@@ -29,7 +29,7 @@ export interface AmendmentMeta {
 }
 
 export interface FullAmendment<T> extends Amendment, AmendmentMeta {
-  parentdata: T
+  parentdata: T | null
   createdbyusername: string
   createdbyavatarurl: string | null
   createdbyreputation: number

@@ -141,29 +141,32 @@ const newPrefsButDisabled = {
   ),
 }
 
-type AnonymousDetails = {
-  userId: string
-  email: string
+interface SaveNotificationPrefsPayload {
+  token: string
+  newPrefs: NotificationPreferences
 }
+interface SaveNotificationPrefsSuccessResponse {
+  success: true
+}
+interface SaveNotificationPrefsFailedResponse {
+  success: false
+  errorCode: ErrorCode
+}
+type SaveNotificationPrefsResponse =
+  | SaveNotificationPrefsSuccessResponse
+  | SaveNotificationPrefsFailedResponse
 
 enum ErrorCode {
-  UserNotFound,
-  Unknown,
+  Unknown = 'Unknown',
+  InvalidToken = 'InvalidToken',
 }
 
-const mapErrorToErrorCode = (err: Error): ErrorCode => {
-  if (err.message.includes('There is no user')) {
-    return ErrorCode.UserNotFound
-  }
-  // TODO: Pass around error codes
-  if (err.message.includes('Those details are incorrect')) {
-    return ErrorCode.UserNotFound
-  }
-  return ErrorCode.Unknown
+enum FunctionNames {
+  SaveNotificationPrefs = 'saveNotificationPrefs',
 }
 
 const useAnonymousSave = (
-  anonymousDetails?: AnonymousDetails
+  token?: string
 ): [
   boolean,
   boolean,
@@ -181,7 +184,7 @@ const useAnonymousSave = (
     newPrefs: NotificationPreferences,
     unsubscribeFromEverything = false
   ) => {
-    if (!anonymousDetails) {
+    if (!token) {
       return
     }
 
@@ -190,21 +193,16 @@ const useAnonymousSave = (
       setIsSuccess(false)
       setLastErrorCode(null)
 
-      const {
-        data: { error },
-      } = await callFunction<
-        {
-          anonymousDetails: AnonymousDetails
-          newPrefs: NotificationPreferences
-        },
-        { error?: string }
-      >('saveNotificationPrefs', {
-        anonymousDetails,
+      const { data: result } = await callFunction<
+        SaveNotificationPrefsPayload,
+        SaveNotificationPrefsResponse
+      >(FunctionNames.SaveNotificationPrefs, {
+        token,
         newPrefs: unsubscribeFromEverything ? newPrefsButDisabled : newPrefs,
       })
 
-      if (error) {
-        throw new Error(`Failed: ${error}`)
+      if (result.success === false) {
+        setLastErrorCode(result.errorCode)
       } else {
         setIsSaving(false)
         setIsSuccess(true)
@@ -216,18 +214,14 @@ const useAnonymousSave = (
 
       setIsSaving(false)
       setIsSuccess(false)
-      setLastErrorCode(mapErrorToErrorCode(err as Error))
+      setLastErrorCode(ErrorCode.Unknown)
     }
   }
 
   return [isSaving, isSuccess, lastErrorCode, save]
 }
 
-const NotificationSettings = ({
-  anonymousDetails,
-}: {
-  anonymousDetails?: AnonymousDetails
-}) => {
+const NotificationSettings = ({ token }: { token?: string }) => {
   const myUserId = useUserId()
   const [
     isLoadingPreferences,
@@ -249,7 +243,7 @@ const NotificationSettings = ({
     isAnonymouslySaveSuccess,
     lastAnonymouslySaveErrorCode,
     saveAnonymously,
-  ] = useAnonymousSave(anonymousDetails)
+  ] = useAnonymousSave(token)
 
   useEffect(() => {
     if (!userPreferences) {
@@ -265,7 +259,7 @@ const NotificationSettings = ({
 
   const isBusy = isSaving || isAnonymouslySaving
 
-  if ((isLoadingPreferences || !userPreferences) && !anonymousDetails) {
+  if ((isLoadingPreferences || !userPreferences) && !token) {
     return <LoadingIndicator message={`Loading preferences...`} />
   }
 
@@ -299,7 +293,7 @@ const NotificationSettings = ({
 
   const onSaveClick = async () => {
     try {
-      if (anonymousDetails) {
+      if (token) {
         console.debug(`Saving anonymously...`)
 
         saveAnonymously(newPrefs)
@@ -318,9 +312,29 @@ const NotificationSettings = ({
     }
   }
 
+  const getOutput = () => (
+    <>
+      {isAnonymouslySaving || isBusy ? (
+        <LoadingIndicator message="Saving..." />
+      ) : isSaveSuccess || isAnonymouslySaveSuccess ? (
+        <SuccessMessage>Your preferences have been saved</SuccessMessage>
+      ) : lastAnonymouslySaveErrorCode !== null ? (
+        <ErrorMessage
+          errorCode={lastAnonymouslySaveErrorCode as unknown as string}>
+          Failed to save your preferences from email link
+        </ErrorMessage>
+      ) : lastErrorCodeSaving !== null ? (
+        <ErrorMessage errorCode={lastErrorCodeSaving}>
+          Failed to save your preferences
+        </ErrorMessage>
+      ) : null}
+    </>
+  )
+
   return (
     <div className={classes.root}>
-      {anonymousDetails ? (
+      {getOutput()}
+      {token ? (
         <>
           <Button
             onClick={() => saveAnonymously(newPrefs, true)}
@@ -360,7 +374,7 @@ const NotificationSettings = ({
             isDisabled={isBusy}
           />
         ))}
-      {!anonymousDetails ? (
+      {!token ? (
         <>
           <Heading variant="h4">Preferred Email</Heading>
           <p>
@@ -381,23 +395,7 @@ const NotificationSettings = ({
           Save
         </Button>
       </FormControls>
-      {isAnonymouslySaving || isBusy ? (
-        <LoadingIndicator message="Saving..." />
-      ) : isSaveSuccess || isAnonymouslySaveSuccess ? (
-        <SuccessMessage>Your preferences have been saved</SuccessMessage>
-      ) : lastAnonymouslySaveErrorCode !== null ? (
-        <ErrorMessage
-          errorCode={lastAnonymouslySaveErrorCode as unknown as string}>
-          Failed to save your preferences
-          {lastAnonymouslySaveErrorCode === ErrorCode.UserNotFound
-            ? `: your account could not be found with the link you clicked on (${anonymousDetails?.userId}, ${anonymousDetails?.email})`
-            : ` (code ${lastAnonymouslySaveErrorCode})`}
-        </ErrorMessage>
-      ) : lastErrorCodeSaving !== null ? (
-        <ErrorMessage errorCode={lastErrorCodeSaving}>
-          Failed to save your preferences
-        </ErrorMessage>
-      ) : null}
+      {getOutput()}
     </div>
   )
 }

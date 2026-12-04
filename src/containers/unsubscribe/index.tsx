@@ -7,10 +7,20 @@ import Heading from '@/components/heading'
 import NotificationSettings from '@/components/notification-settings'
 
 export default () => {
+  const token = useQueryParam('token')
   const userId = useQueryParam('userId')
-  const email = useQueryParam('email')
 
-  if (!userId || !email) {
+  if (userId) {
+    return (
+      <ErrorMessage>
+        This unsubscribe link is old and has expired. Please click the
+        unsubscribe link in another (newer) email or sign in and update your
+        preferences.
+      </ErrorMessage>
+    )
+  }
+
+  if (!token) {
     return <ErrorMessage>Missing required data</ErrorMessage>
   }
 
@@ -18,12 +28,7 @@ export default () => {
     <>
       <Heading variant="h1">Unsubscribe</Heading>
       <p>Please select what you would like to unsubscribe from:</p>
-      <NotificationSettings
-        anonymousDetails={{
-          userId,
-          email,
-        }}
-      />
+      <NotificationSettings token={token} />
     </>
   )
 }
