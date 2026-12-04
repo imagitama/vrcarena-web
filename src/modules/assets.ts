@@ -180,6 +180,7 @@ export enum DeclinedReason {
   too_short_description = 'too_short_description',
   missing_tags = 'missing_tags',
   not_many_tags = 'not_many_tags',
+  invalid_tags = 'invalid_tags',
   missing_species = 'missing_species',
   incorrect_species = 'incorrect_species',
   missing_nsfw_flag = 'missing_nsfw_flag',

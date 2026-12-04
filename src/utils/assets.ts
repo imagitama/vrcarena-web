@@ -240,6 +240,10 @@ export const declinedReasonMeta: DeclinedReasonMeta[] = [
     label: 'Too few tags',
   },
   {
+    reason: DeclinedReason.invalid_tags,
+    label: 'Invalid/inappropriate tags',
+  },
+  {
     reason: DeclinedReason.missing_species,
     label: 'Missing species',
   },
