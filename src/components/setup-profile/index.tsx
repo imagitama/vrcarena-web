@@ -151,7 +151,7 @@ const SetupProfile = ({
     return <LoadingIndicator message="Waiting for user ID..." />
   }
 
-  if (isLoadingUser || !user) {
+  if (isLoadingUser && !user) {
     return <LoadingIndicator message="Loading your details..." />
   }
 

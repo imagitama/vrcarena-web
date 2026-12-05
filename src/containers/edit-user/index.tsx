@@ -10,6 +10,8 @@ import usePermissions from '@/hooks/usePermissions'
 import GenericEditor from '@/components/generic-editor'
 import Heading from '@/components/heading'
 import NoPermissionMessage from '@/components/no-permission-message'
+import DangerZoneArea from '@/components/danger-zone-area'
+import DeleteAccountForm from '@/components/delete-account-form'
 
 const View = () => {
   const { userId } = useParams<{ userId: string }>()
@@ -48,6 +50,8 @@ const View = () => {
           userId,
         }}
       />
+      <Heading variant="h1">Danger Zone</Heading>
+      <DeleteAccountForm overrideUserId={userId} />
     </>
   )
 }

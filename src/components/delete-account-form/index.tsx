@@ -1,7 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { makeStyles } from '@mui/styles'
 import WarningIcon from '@mui/icons-material/Warning'
-import styled from '@emotion/styled'
 
 import { logout } from '@/auth'
 
@@ -12,32 +10,12 @@ import useSupabaseFunction from '@/hooks/useSupabaseFunction'
 import useUserId from '@/hooks/useUserId'
 
 import Heading from '@/components/heading'
-import Button from '@/components/button'
 import TextInput from '@/components/text-input'
 import LoadingIndicator from '@/components/loading-indicator'
 import ErrorMessage from '@/components/error-message'
 import FormControls from '@/components/form-controls'
 import SuccessMessage from '@/components/success-message'
-
-const useStyles = makeStyles({
-  root: {
-    border: '1px dashed #FF0000',
-    padding: '0.5rem',
-    '& > h2': {
-      color: '#ff5e5e',
-    },
-  },
-  dangerButton: {
-    backgroundColor: '#910000 !important',
-    '&:hover': {
-      backgroundColor: '#590000 !important',
-    },
-  },
-})
-
-const DangerZoneButton = styled(Button)`
-  background-color: #ff0000 !important;
-`
+import DangerZoneArea, { DangerZoneButton } from '../danger-zone-area'
 
 enum ErrorCode {
   Unknown = 'Unknown',
@@ -51,6 +29,7 @@ enum ErrorCode {
 interface DeleteAccountPayload {
   userId: string
   username: string
+  adminCode?: string
 }
 interface DeleteAccountFailedResult {
   success: false
@@ -70,7 +49,7 @@ enum FunctionNames {
 const getFriendlyMessageForErrorCode = (code: ErrorCode): string => {
   switch (code) {
     case ErrorCode.NotLoggedInRecently:
-      return 'You have not logged in recently (within 5 mins). Log out, log back in and re-attempt the deletion.'
+      return 'You have not logged in recently (within 10 mins). Log out, log back in and re-attempt the deletion.'
     case ErrorCode.NotLoggedIn:
       return 'You are not logged in.'
     case ErrorCode.NoUserId:
@@ -84,11 +63,12 @@ const getFriendlyMessageForErrorCode = (code: ErrorCode): string => {
   }
 }
 
-const DeleteAccountForm = () => {
+const DeleteAccountForm = ({ overrideUserId }: { overrideUserId?: string }) => {
   const [wantsToDelete, setWantsToDelete] = useState(false)
   const [usernameInput, setUsernameInput] = useState('')
-  const classes = useStyles()
-  const userId = useUserId()
+  const [adminCode, setAdminCode] = useState('')
+  const myUserId = useUserId()
+  const userIdToDelete = overrideUserId || myUserId
   const [, , user] = useUserRecord()
   const [isDeleting, lastErrorCode, deleteResult, callFunction] =
     useSupabaseFunction<DeleteAccountPayload, DeleteAccountResult>(
@@ -101,12 +81,14 @@ const DeleteAccountForm = () => {
   }, 3000)
 
   useEffect(() => {
-    if (deleteResult && deleteResult.success) {
+    if (deleteResult && deleteResult.success && !overrideUserId) {
       logoutAfterDelay()
     }
   }, [deleteResult && deleteResult.success])
 
   if (deleteResult && deleteResult!.success) {
+    if (overrideUserId)
+      return <SuccessMessage>Their account has been deleted.</SuccessMessage>
     return (
       <SuccessMessage>
         Your account has been deleted. Logging you out and redirecting you to
@@ -115,24 +97,20 @@ const DeleteAccountForm = () => {
     )
   }
 
-  if (!user) {
-    return null
-  }
+  const actualUsername = user?.username
 
-  const actualUsername = user.username
-
-  if (!actualUsername) {
-    return null
+  if (!user || !userIdToDelete) {
+    return <ErrorMessage>No user to delete</ErrorMessage>
   }
 
   const onClickContinue = () => setWantsToDelete(true)
 
   const onClickDeleteForever = () => {
-    callFunction({ username: usernameInput, userId: userId! })
+    callFunction({ username: usernameInput, userId: userIdToDelete, adminCode })
   }
 
   return (
-    <div className={classes.root}>
+    <DangerZoneArea>
       <Heading variant="h2" noTopMargin>
         Danger Zone
       </Heading>
@@ -195,28 +173,40 @@ const DeleteAccountForm = () => {
       ) : (
         <>
           <>
-            <strong>Please type your username to continue:</strong>
-            <br />
-            <br />
-            <TextInput
-              value={usernameInput}
-              onChange={(e) => setUsernameInput(e.target.value)}
-              fullWidth
-            />
+            {overrideUserId ? (
+              <>
+                <TextInput
+                  label="Admin code"
+                  value={adminCode}
+                  onChange={(e) => setAdminCode(e.target.value)}
+                  fullWidth
+                />
+              </>
+            ) : (
+              <>
+                <strong>Please type your username to continue:</strong>
+                <br />
+                <br />
+                <TextInput
+                  value={usernameInput}
+                  onChange={(e) => setUsernameInput(e.target.value)}
+                  fullWidth
+                />
+              </>
+            )}
             <FormControls>
-              <Button
-                isDisabled={usernameInput !== actualUsername}
+              <DangerZoneButton
+                isDisabled={!overrideUserId && usernameInput !== actualUsername}
                 onClick={onClickDeleteForever}
-                className={classes.dangerButton}
                 icon={<WarningIcon />}
                 switchIconSide>
-                Delete My Account Forever
-              </Button>
+                Delete {overrideUserId ? 'Their' : 'My'} Account Forever
+              </DangerZoneButton>
             </FormControls>
           </>
         </>
       )}
-    </div>
+    </DangerZoneArea>
   )
 }
 
