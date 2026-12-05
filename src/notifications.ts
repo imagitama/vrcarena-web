@@ -237,7 +237,17 @@ export const getLinkUrl = ({
   switch (event) {
     case NotificationEvent.REPORT_CREATED:
     case NotificationEvent.REPORT_RESOLUTION_CHANGED:
-      return routes.viewReportWithVar.replace(':reportId', parentId)
+      switch (collectionName) {
+        case ReportsCollectionNames.Reports:
+        case ReportsCollectionNames.ReportsMeta:
+          return routes.viewReportWithVar.replace(':reportId', parentId)
+        case SupportTicketsCollectionNames.SupportTickets:
+        case SupportTicketsCollectionNames.SupportTicketsMeta:
+          return routes.viewSupportTicketWithVar.replace(
+            ':supportTicketId',
+            parentId
+          )
+      }
     case NotificationEvent.AWARD_GIVEN:
       return routes.viewUserWithVar.replace(':userId', userId || '')
     case NotificationEvent.ASSET_AMENDED:
