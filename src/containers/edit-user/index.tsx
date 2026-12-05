@@ -12,6 +12,7 @@ import Heading from '@/components/heading'
 import NoPermissionMessage from '@/components/no-permission-message'
 import DangerZoneArea from '@/components/danger-zone-area'
 import DeleteAccountForm from '@/components/delete-account-form'
+import InfoMessage from '@/components/info-message'
 
 const View = () => {
   const { userId } = useParams<{ userId: string }>()
@@ -51,6 +52,10 @@ const View = () => {
         }}
       />
       <Heading variant="h1">Danger Zone</Heading>
+      <InfoMessage>
+        Admins can delete a user by using this form and providing a special
+        admin-only code:
+      </InfoMessage>
       <DeleteAccountForm overrideUserId={userId} />
     </>
   )
