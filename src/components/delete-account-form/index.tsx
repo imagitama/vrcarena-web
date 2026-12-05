@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { makeStyles } from '@mui/styles'
 import WarningIcon from '@mui/icons-material/Warning'
+import styled from '@emotion/styled'
 
 import { logout } from '@/auth'
 
@@ -34,6 +35,55 @@ const useStyles = makeStyles({
   },
 })
 
+const DangerZoneButton = styled(Button)`
+  background-color: #ff0000 !important;
+`
+
+enum ErrorCode {
+  Unknown = 'Unknown',
+  NotLoggedInRecently = 'NotLoggedInRecently',
+  NotLoggedIn = 'NotLoggedIn',
+  NoUserId = 'NoUserId',
+  NoUsername = 'NoUsername',
+  InputDataMismatch = 'InputDataMismatch',
+}
+
+interface DeleteAccountPayload {
+  userId: string
+  username: string
+}
+interface DeleteAccountFailedResult {
+  success: false
+  errorCode: ErrorCode
+}
+interface DeleteAccountSuccessResult {
+  success: true
+}
+type DeleteAccountResult =
+  | DeleteAccountFailedResult
+  | DeleteAccountSuccessResult
+
+enum FunctionNames {
+  DeleteAccount = 'deleteAccount',
+}
+
+const getFriendlyMessageForErrorCode = (code: ErrorCode): string => {
+  switch (code) {
+    case ErrorCode.NotLoggedInRecently:
+      return 'You have not logged in recently (within 5 mins). Log out, log back in and re-attempt the deletion.'
+    case ErrorCode.NotLoggedIn:
+      return 'You are not logged in.'
+    case ErrorCode.NoUserId:
+      return 'You did not provide a user ID.'
+    case ErrorCode.NoUsername:
+      return 'You did not provide a username.'
+    case ErrorCode.InputDataMismatch:
+      return 'The user ID and/or username you provided do not match.'
+    default:
+      return code
+  }
+}
+
 const DeleteAccountForm = () => {
   const [wantsToDelete, setWantsToDelete] = useState(false)
   const [usernameInput, setUsernameInput] = useState('')
@@ -41,10 +91,9 @@ const DeleteAccountForm = () => {
   const userId = useUserId()
   const [, , user] = useUserRecord()
   const [isDeleting, lastErrorCode, deleteResult, callFunction] =
-    useSupabaseFunction<
-      { username: string; userId: string },
-      { success: boolean }
-    >('deleteAccount')
+    useSupabaseFunction<DeleteAccountPayload, DeleteAccountResult>(
+      FunctionNames.DeleteAccount
+    )
   const { push } = useHistory()
   const logoutAfterDelay = useTimer(() => {
     logout()
@@ -57,17 +106,11 @@ const DeleteAccountForm = () => {
     }
   }, [deleteResult && deleteResult.success])
 
-  return (
-    <ErrorMessage title="Automated deletion unavailable">
-      Please open a support ticket to delete your account
-    </ErrorMessage>
-  )
-
-  if (deleteResult && deleteResult.success) {
+  if (deleteResult && deleteResult!.success) {
     return (
       <SuccessMessage>
         Your account has been deleted. Logging you out and redirecting you to
-        the homepage in 3 seconds...
+        the homepage in a few seconds...
       </SuccessMessage>
     )
   }
@@ -132,18 +175,22 @@ const DeleteAccountForm = () => {
           to delete for you)
         </li>
       </ul>
-      {lastErrorCode !== null ? (
+      {deleteResult?.success === false ? (
+        <ErrorMessage>
+          Failed to delete your account:{' '}
+          {getFriendlyMessageForErrorCode(deleteResult.errorCode)}
+        </ErrorMessage>
+      ) : lastErrorCode !== null ? (
         <ErrorMessage errorCode={lastErrorCode}>
-          Failed to delete your account - please contact us directly to have
-          this fixed and/or manually delete your account
+          Failed to delete your account
         </ErrorMessage>
       ) : isDeleting ? (
         <LoadingIndicator message="Deleting your account..." />
       ) : !wantsToDelete ? (
         <FormControls>
-          <Button onClick={onClickContinue} color="secondary">
+          <DangerZoneButton onClick={onClickContinue} color="secondary">
             I understand and I want to delete my account
-          </Button>
+          </DangerZoneButton>
         </FormControls>
       ) : (
         <>

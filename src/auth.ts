@@ -117,6 +117,8 @@ client.auth.onAuthStateChange(async (event, session) => {
         }
         break
       case 'SIGNED_OUT':
+        console.debug('user signed out, clearing their user...')
+
         loggedInUser = null
 
         await unloadUserFromStore()
@@ -124,6 +126,8 @@ client.auth.onAuthStateChange(async (event, session) => {
         for (const cb of onAuthStateChangedCallbacks) {
           cb(false)
         }
+
+        console.debug('clearing done')
         break
       case 'TOKEN_REFRESHED':
         // access token renewed
@@ -176,6 +180,8 @@ export const logout = async () => {
   console.debug('logging out...')
 
   await client.auth.signOut()
+
+  // emits SIGNED_OUT
 
   console.debug('logout success!')
 }
