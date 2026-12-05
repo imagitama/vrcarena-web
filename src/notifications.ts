@@ -11,6 +11,7 @@ import { Author } from './modules/authors'
 import { User, CollectionNames as UsersCollectionNames } from './modules/users'
 import { CollectionNames as AmendmentsCollectionNames } from './modules/amendments'
 import { CollectionNames as ReportsCollectionNames } from './modules/reports'
+import { CollectionNames as SupportTicketsCollectionNames } from './modules/support-tickets'
 import { CollectionNames as CommentsCollectionNames } from './modules/comments'
 import { FullNotification } from './modules/notifications'
 
@@ -196,7 +197,16 @@ export const getLabelForNotification = ({
         data.extraData
       )}`
     case NotificationEvent.REPORT_RESOLUTION_CHANGED:
-      return `Your report has been updated`
+      switch (collectionName) {
+        case ReportsCollectionNames.Reports:
+        case ReportsCollectionNames.ReportsMeta:
+          return `Your report has been updated`
+        case SupportTicketsCollectionNames.SupportTickets:
+        case SupportTicketsCollectionNames.SupportTicketsMeta:
+          return `Your support ticket has been updated`
+        default:
+          return 'Your record has been updated'
+      }
     case NotificationEvent.REP_AWARDED:
       return 'You gain reputation'
     case NotificationEvent.USER_CHANGED:
