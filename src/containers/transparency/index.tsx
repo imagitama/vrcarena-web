@@ -130,7 +130,7 @@ const MainView = () => (
     </ul>
     <Heading variant="h2">Running Costs</Heading>
     <p>
-      <strong>Last updated 15 June 2025.</strong>
+      <strong>Last updated 5 Dec 2026.</strong>
     </p>
     <p>
       Running a website isn't free. There are several costs: domain names,
@@ -172,7 +172,7 @@ const MainView = () => (
       Thank you so much to our Patreon supporters! You help me pay for the above
       costs. If I don't get enough patrons it comes out of my own pocket.
     </p>
-    <PatreonStatus />
+    {/* <PatreonStatus /> */}
     <Heading variant="h2">DMCA Claims</Heading>
     <p>
       We are targetted by some individuals claiming we have violated their
@@ -222,7 +222,7 @@ const MainView = () => (
       hardware) asking to advertise with me on the site. I have declined - I
       don't plan on ever adding advertisements to this site.
     </p>
-    <p>Attempts to advertise with us: 1</p>
+    <p>Attempts to advertise with us: 2</p>
     <Heading variant="h3">Collabs with other projects</Heading>
     <Heading variant="h4">Furality</Heading>
     <p>At Furality Legends we had a booth in their dealer's den :)</p>

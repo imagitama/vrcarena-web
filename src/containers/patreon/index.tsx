@@ -114,7 +114,7 @@ export default () => {
           </div>
         </p>
 
-        <Heading variant="h2">Connect your VRCArena account</Heading>
+        {/* <Heading variant="h2">Connect your VRCArena account</Heading>
         <p>
           Go to{' '}
           <Link
@@ -125,9 +125,9 @@ export default () => {
             My Account
           </Link>{' '}
           and click the Patreon tab for instructions.
-        </p>
+        </p> */}
 
-        <Patrons />
+        {/* <Patrons /> */}
       </Container>
     </>
   )
