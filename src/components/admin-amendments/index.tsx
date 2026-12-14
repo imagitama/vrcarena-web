@@ -81,9 +81,8 @@ export default () => {
         <br />
         <br />
         <strong>
-          Amendments are auto-approved after 24 hours, if the creator has enough
-          rep (currently 100) and if they are the original creator of the
-          record.
+          Amendments can be auto-approved after a delay, if the creator has
+          enough rep and if they are the original creator of the record.
         </strong>
       </InfoMessage>
       <PaginatedView<FullAmendment<any>>

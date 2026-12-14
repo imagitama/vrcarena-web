@@ -148,3 +148,8 @@ export const allowedLocales = {
   'zh-CN': 'Chinese', // simplified but shortened for output
   ja: 'Japanese',
 }
+
+const now = new Date()
+export const isBusyPeriod =
+  (now.getUTCMonth() === 11 && now.getDate() > 15) ||
+  (now.getUTCMonth() === 0 && now.getDate() < 15)

@@ -40,9 +40,9 @@ const View = () => {
     <>
       <Heading variant="h1">Create Amendment</Heading>
       <InfoMessage hideId="create-amendment-info">
-        Use this form to amend an existing record. Our staff members will review
-        your amendment usually within 48 hours. If it takes longer please open a
-        ticket in our Discord.
+        Use this form to amend an existing record with new details. Once
+        submitted, our volunteer team will be notified and it will be added to
+        our approval queue.
       </InfoMessage>
       <AmendmentEditor
         parentTable={parentTable}

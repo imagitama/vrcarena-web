@@ -26,6 +26,7 @@ import {
   getCanAssetBePublished,
   getCanAssetBeUnpublished,
 } from '@/utils/assets'
+import { isBusyPeriod } from '@/config'
 
 interface PublishAssetPayload {
   assetid: string
@@ -208,10 +209,16 @@ const PublishAssetButton = ({
           it may be automatically approved.
           <br />
           <br />
-          <strong>
-            If it has been longer than 48 hours please open a support ticket to
-            have it actioned.
-          </strong>
+          We try to approve within 48 hours. If it has been longer than 1 week
+          please open a support ticket.
+          {isBusyPeriod && (
+            <>
+              <br />
+              <br />
+              This is a busy period for us and approval may take a lot longer
+              than expected (at Christmas/NYE time it might be in mid-January).
+            </>
+          )}
         </SuccessMessage>
       )
     } else {

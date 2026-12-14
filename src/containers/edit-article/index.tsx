@@ -10,7 +10,7 @@ import NoPermissionMessage from '@/components/no-permission-message'
 import Heading from '@/components/heading'
 import GenericEditor from '@/components/generic-editor'
 import editableFields from '@/editable-fields/articles'
-import { EMAIL } from '@/config'
+import { EMAIL, isBusyPeriod } from '@/config'
 import InfoMessage from '@/components/info-message'
 
 const View = ({ articleId }: { articleId?: string }) => {
@@ -44,9 +44,20 @@ const View = ({ articleId }: { articleId?: string }) => {
       }
       successMessage={
         <>
-          Our staff have been notified of your article and our staff try to
-          approve them within 48 hours. If it has been longer than 48 hours,
-          please enquire about it via Discord or email ({EMAIL}).
+          Article {articleId ? 'edited' : 'created'} successfully
+          <br />
+          <br />
+          Our volunteer team has been notified and it is in our approval queue.
+          We try to approve within 48 hours. If it has been longer than 1 week
+          please open a support ticket.
+          {isBusyPeriod && (
+            <>
+              <br />
+              <br />
+              This is a busy period for us and approval may take a lot longer
+              than expected (at Christmas/NYE time it might be in mid-January).
+            </>
+          )}
         </>
       }
     />

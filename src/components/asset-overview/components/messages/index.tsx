@@ -57,6 +57,7 @@ import ShortId from '@/components/short-id'
 import SubEditorResults from '@/components/sub-editor-results'
 
 import AssetOverviewContext from '../../context'
+import { isBusyPeriod } from '@/config'
 
 const useActiveAmendmentsForAsset = (assetId: string): AmendmentWithMeta[] => {
   const myUserId = useUserId()
@@ -207,9 +208,18 @@ const AssetOverviewMessages = () => {
       case ApprovalStatus.Waiting:
         messages.push(
           <Message icon={<QueueIcon />}>
-            This asset is waiting in the approval queue. If it has been longer
-            than 48 hours please open a support ticket or ask in our Discord
-            server.
+            This asset is waiting in the approval queue for our volunteers to
+            approve. We try to approve within 48 hours. If it has been longer
+            than 1 week please open a support ticket.
+            {isBusyPeriod && (
+              <>
+                <br />
+                <br />
+                This is a busy period for us and approval may take a lot longer
+                than expected (at Christmas/NYE time it might be in
+                mid-January).
+              </>
+            )}
           </Message>
         )
     }

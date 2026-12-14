@@ -111,7 +111,7 @@ export const supportTicketCategoryMeta: Record<
   },
   [SupportTicketCategory.AssetSlowApproval]: {
     label: 'Asset Slow Approval',
-    description: 'Approval of your asset is slow (more than 48 hours)',
+    description: 'Approval of your asset is slow (more than 1 week)',
   },
   [SupportTicketCategory.AssetSyncFailed]: {
     label: 'Asset Sync Failed',

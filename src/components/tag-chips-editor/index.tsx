@@ -33,6 +33,7 @@ import { routes } from '@/routes'
 import DialogButton from '../dialog-button'
 import Heading from '../heading'
 import FormControls from '../form-controls'
+import { isBusyPeriod } from '@/config'
 
 enum Operation {
   Add,
@@ -135,11 +136,20 @@ const TagChipsEditor = ({
             View Amendment
           </Button>,
         ]}>
-        Amendment created successfully. Our staff will review it with 48 hours.
+        Amendment created successfully
         <br />
         <br />
-        If it has been longer than that, please open a support ticket or message
-        in our Discord server.
+        Our volunteer team has been notified and it is in our approval queue. We
+        try to approve within 48 hours. If it has been longer than 1 week please
+        open a support ticket.
+        {isBusyPeriod && (
+          <>
+            <br />
+            <br />
+            This is a busy period for us and approval may take a lot longer than
+            expected (at Christmas/NYE time it might be in mid-January).
+          </>
+        )}
       </SuccessMessage>
     )
   if (isEditSuccess)

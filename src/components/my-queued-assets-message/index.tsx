@@ -19,6 +19,7 @@ import useDataStoreItems from '@/hooks/useDataStoreItems'
 import Message from '@/components/message'
 import WarningMessage from '@/components/warning-message'
 import Button from '../button'
+import { isBusyPeriod } from '@/config'
 
 const Controls = styled.div`
   text-align: right;
@@ -122,8 +123,16 @@ const DraftAssetsMessage = () => {
         )}
         <Message icon={<QueueIcon />}>
           You have {results.length} asset{results.length > 1 ? 's' : ''} in the
-          approval queue. If your assets have not been approved within 48 hours,
-          please open a support ticket or ask in our Discord server.
+          approval queue. We try to approve within 48 hours. If it has been
+          longer than 1 week please open a support ticket.
+          {isBusyPeriod && (
+            <>
+              <br />
+              <br />
+              This is a busy period for us and approval may take a lot longer
+              than expected (at Christmas/NYE time it might be in mid-January).
+            </>
+          )}
           <Controls>
             <Button
               url={routes.myAccountWithTabNameVarAndSubViewNameVar

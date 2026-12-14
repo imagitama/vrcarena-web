@@ -31,6 +31,7 @@ import GenericEditor from '@/components/generic-editor'
 import WarningMessage from '@/components/warning-message'
 import Heading from '@/components/heading'
 import useDataStoreEditOrCreate from '@/hooks/useDataStoreEditOrCreate'
+import { isBusyPeriod } from '@/config'
 
 const useStyles = makeStyles({
   cols: {
@@ -199,9 +200,17 @@ const AmendmentEditor = ({
         Amendment {amendmentId ? 'saved' : 'created'} successfully
         <br />
         <br />
-        Our editorial team has been notified of your amendment and we try to
-        review them within 48 hours. If it has been over 48 hours, please ask in
-        our Discord server.
+        Our volunteer team has been notified and it is in our approval queue. We
+        try to approve within 48 hours. If it has been longer than 1 week please
+        open a support ticket.
+        {isBusyPeriod && (
+          <>
+            <br />
+            <br />
+            This is a busy period for us and approval may take a lot longer than
+            expected (at Christmas/NYE time it might be in mid-January).
+          </>
+        )}
         <br />
         <br />
         {returnUrl ? (
