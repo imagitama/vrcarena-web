@@ -115,7 +115,10 @@ const Form = ({ onDone }: { onDone: () => void }) => {
             </Button>,
             <Button onClick={onDone}>Close Form</Button>,
           ]}>
-          Added to backlog successfully!
+          Added to backlog successfully! Note that nobody is notified when this
+          happens so please ask in our Discord server (or open a support ticket)
+          if your backlog item is not touched in weeks (keep in mind we are all
+          volunteers).
         </SuccessMessage>
       ) : lastErrorCode !== null ? (
         <ErrorMessage errorCode={lastErrorCode}>

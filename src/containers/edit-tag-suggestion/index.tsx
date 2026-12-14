@@ -14,6 +14,7 @@ import { TagSuggestion } from '@/modules/tagsuggestions'
 import useQueryParam from '@/hooks/useQueryParam'
 
 import tagSuggestionEditableFields from '@/editable-fields/tagsuggestions'
+import { isBusyPeriod } from '@/config'
 
 const View = () => {
   const tagNameFromUrl = useQueryParam('tag')
@@ -66,6 +67,25 @@ const View = () => {
                 targettag: tagNameFromUrl,
               }
             : undefined
+        }
+        successMessage={
+          <>
+            Tag suggestion {tagSuggestionId ? 'edited' : 'created'} successfully
+            <br />
+            <br />
+            Our volunteer team has been notified and we try to action
+            suggestions quickly. If it has been longer than a few weeks please
+            open a support ticket or ask in our Discord server.
+            {isBusyPeriod && (
+              <>
+                <br />
+                <br />
+                This is a busy period for us and approval may take a lot longer
+                than expected (at Christmas/NYE time it might be in
+                mid-January).
+              </>
+            )}
+          </>
         }
       />
     </>

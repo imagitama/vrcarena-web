@@ -12,7 +12,7 @@ import NoPermissionMessage from '@/components/no-permission-message'
 import Heading from '@/components/heading'
 import GenericEditor from '@/components/generic-editor'
 import editableFields from '@/editable-fields/reports'
-import { EMAIL } from '@/config'
+import { EMAIL, isBusyPeriod } from '@/config'
 
 const View = () => {
   const { parentTable, parentId } = useParams<{
@@ -36,8 +36,17 @@ const View = () => {
       successMessage={
         <>
           Our staff have been notified of your report and we aim to resolve them
-          quickly. If it has been longer than 7 days, please enquire about it
-          via Discord or email ({EMAIL}).
+          quickly (keep in mind we are all volunteers). If it has been longer
+          than 1 week with no resolution or comments please ask in our Discord
+          server.
+          {isBusyPeriod && (
+            <>
+              <br />
+              <br />
+              This is a busy period for us and approval may take a lot longer
+              than expected (at Christmas/NYE time it might be in mid-January).
+            </>
+          )}
         </>
       }
     />

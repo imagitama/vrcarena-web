@@ -3,7 +3,7 @@ import { Helmet } from '@unhead/react/helmet'
 import { useParams } from 'react-router'
 
 import * as routes from '@/routes'
-import { DISCORD_URL, EMAIL } from '@/config'
+import { DISCORD_URL, EMAIL, isBusyPeriod } from '@/config'
 import { CollectionNames, SupportTicket } from '@/modules/support-tickets'
 import editableFields from '@/editable-fields/support-tickets'
 import usePermissions from '@/hooks/usePermissions'
@@ -36,8 +36,17 @@ const View = () => {
       successMessage={
         <>
           Our staff have been notified of your support ticket and we aim to
-          resolve them quickly. If it has been longer than 7 days, please
-          enquire about it via Discord or email ({EMAIL}).
+          resolve them quickly (keep in mind we are all volunteers). If it has
+          been longer than 1 week with no resolution or comments please ask in
+          our Discord server.
+          {isBusyPeriod && (
+            <>
+              <br />
+              <br />
+              This is a busy period for us and approval may take a lot longer
+              than expected (at Christmas/NYE time it might be in mid-January).
+            </>
+          )}
         </>
       }
     />
